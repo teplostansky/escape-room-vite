@@ -32,6 +32,7 @@ const MyQuestsPage = () => (
             <QuestCardView
               key={quest.id}
               data={adaptQuestReservationToCard(quest)}
+              onCancel={() => console.log()}
             />
           ))}
         </div>

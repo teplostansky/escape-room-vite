@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { BookingDate } from '../../mocks/types';
 
 export type QuestCardData = {
   id: string;
@@ -13,6 +14,7 @@ export type QuestCardData = {
     height: number;
   };
   tags: { people: string; level: string };
+  info?: { date: BookingDate; time: string; address: string };
 };
 
 type QuestCardViewProps = {
@@ -40,6 +42,9 @@ const QuestCardView = ({ data, onCancel }: QuestCardViewProps) => (
         <Link className="quest-card__link" to={data.link}>
           {data.title}
         </Link>
+        {data.info && (
+          <span className="quest-card__info">{`[${data.info.date === 'today' ? 'сегодня' : 'завтра'} ${data.info.time} ${data.info.address}]`}</span>
+        )}
       </div>
 
       <ul className="tags quest-card__tags">

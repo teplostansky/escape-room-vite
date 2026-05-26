@@ -40,4 +40,9 @@ export const adaptQuestReservationToCard = (
     people: `${quest.peopleCount} чел`,
     level: quest.quest.level,
   },
+  info: {
+    date: quest.date,
+    time: quest.time,
+    address: quest.location.address,
+  },
 });
