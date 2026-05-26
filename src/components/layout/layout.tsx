@@ -4,17 +4,13 @@ import { Header } from '../header/header';
 
 type LayoutProps = {
   children: ReactNode;
-  isAuthorized?: boolean;
-  isLoginPage?: boolean;
 };
 
 const Layout = ({
   children,
-  isAuthorized = false,
-  isLoginPage = false,
 }: LayoutProps) => (
   <div className="wrapper">
-    <Header isAuthorized={isAuthorized} isLoginPage={isLoginPage} />
+    <Header/>
     {children}
     <Footer />
   </div>

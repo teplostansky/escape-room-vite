@@ -1,0 +1,49 @@
+import { removeAuthToken, saveAuthToken } from '../shared/auth-token';
+import { ApiPaths } from '../shared/constants';
+import type { HttpError } from '../shared/http-error';
+import type { LoginRequest, UserInfo } from '../shared/types';
+import { createAppAsyncThunk } from './create-app-async-thunk';
+import { createSafeThunkPayload } from './create-safe-thunk-payload';
+
+type HttpErrorRejectConfig = { rejectValue: HttpError };
+
+export const checkAuthAction = createAppAsyncThunk<
+  UserInfo,
+  void,
+  HttpErrorRejectConfig
+>(
+  'auth/checkAuth',
+  createSafeThunkPayload(async (_arg, api) => {
+    const { data } = await api.get<UserInfo>(ApiPaths.Login);
+    saveAuthToken(data.token);
+    return data;
+  }),
+);
+
+export const loginAction = createAppAsyncThunk<
+  UserInfo,
+  LoginRequest,
+  HttpErrorRejectConfig
+>(
+  'auth/login',
+  createSafeThunkPayload(async (loginReLoginRequest, api) => {
+    const { data } = await api.post<UserInfo>(
+      ApiPaths.Login,
+      loginReLoginRequest,
+    );
+    saveAuthToken(data.token);
+    return data;
+  }),
+);
+
+export const logoutAction = createAppAsyncThunk<
+  void,
+  void,
+  HttpErrorRejectConfig
+>(
+  'auth/logout',
+  createSafeThunkPayload(async (_, api) => {
+    await api.delete(ApiPaths.Logout);
+    removeAuthToken();
+  }),
+);

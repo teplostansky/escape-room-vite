@@ -1,5 +1,14 @@
 import type { BookingDate } from './types';
 
+export const BASE_URL =
+  'https://grading.design.htmlacademy.pro/v1/escape-room/';
+
+export const AUTH_TOKEN_STORAGE_KEY = 'escape-room-token';
+
+export const REQUEST_TIMEOUT = 5000;
+
+export const LOGIN_PASSWORD_PATTERN = '^(?=.*[A-Za-z])(?=.*\\d).+$';
+
 export const AppRoutes = {
   Main: '/',
   Quest: '/quest/:id',
@@ -8,8 +17,18 @@ export const AppRoutes = {
   Login: '/login',
   MyQuests: '/my-quests',
   NotFound: '*',
-  GetQuestById: (id: string) => `/quest/${id}`,
-  GetBookingById: (id: string) => `/quest/${id}/booking`,
+  BuildQuestById: (id: string) => `/quest/${id}`,
+  BuildBookingById: (id: string) => `/quest/${id}/booking`,
+} as const;
+
+export const ApiPaths = {
+  Quest: '/quest',
+  Reservation: '/reservation',
+  Login: '/login',
+  Logout: '/logout',
+  BuildQuestById: (id: string) => `/quest/${id}`,
+  BuildBookingById: (id: string) => `/quest/${id}/booking`,
+  BuildReservationById: (id: string) => `/reservation/${id}`,
 } as const;
 
 export const AuthStatus = {
