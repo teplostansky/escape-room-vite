@@ -1,6 +1,7 @@
 import { Layout } from '../../components/layout/layout';
-import { QuestCard } from '../../components/quest-card-view/quest-card-view';
+import { QuestCardView } from '../../components/quest-card-view/quest-card-view';
 import { questsPreview } from '../../mocks/quests';
+import { adaptQuestPreviewToCard } from '../../shared/data-adapters';
 
 const MainPage = () => (
   <Layout isAuthorized>
@@ -139,7 +140,10 @@ const MainPage = () => (
         <h2 className="title visually-hidden">Выберите квест</h2>
         <div className="cards-grid">
           {questsPreview.map((quest) => (
-            <QuestCard key={quest.id} quest={quest} variant={'quests'} />
+            <QuestCardView
+              key={quest.id}
+              data={adaptQuestPreviewToCard(quest)}
+            />
           ))}
         </div>
       </div>

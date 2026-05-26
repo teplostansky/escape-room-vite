@@ -1,6 +1,7 @@
 import { Layout } from '../../components/layout/layout';
 import { reservationsMock } from '../../mocks/quests';
-import { QuestCard } from '../../components/quest-card-view/quest-card-view';
+import { QuestCardView } from '../../components/quest-card-view/quest-card-view';
+import { adaptQuestReservationToCard } from '../../shared/data-adapters';
 
 const MyQuestsPage = () => (
   <Layout isAuthorized>
@@ -28,7 +29,10 @@ const MyQuestsPage = () => (
         </div>
         <div className="cards-grid">
           {reservationsMock.map((quest) => (
-            <QuestCard key={quest.id} quest={quest} variant={'reservation'} />
+            <QuestCardView
+              key={quest.id}
+              data={adaptQuestReservationToCard(quest)}
+            />
           ))}
         </div>
       </div>
