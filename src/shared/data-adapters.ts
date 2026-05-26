@@ -1,5 +1,4 @@
-import { QuestCardData } from '../components/quest-card-view/quest-card-view';
-import { QuestPreview, QuestReservation } from '../mocks/types';
+import type { QuestCardData, QuestPreview, QuestReservation } from './types';
 import { AppRoutes } from './constants';
 
 export const adaptQuestPreviewToCard = (
@@ -7,7 +6,7 @@ export const adaptQuestPreviewToCard = (
 ): QuestCardData => ({
   id: quest.id,
   title: quest.title,
-  link: AppRoutes.QuestById(quest.id),
+  link: AppRoutes.GetQuestById(quest.id),
   image: {
     jpgSrc: quest.previewImg,
     jpgSrcSet: quest.previewImg,
@@ -27,7 +26,7 @@ export const adaptQuestReservationToCard = (
 ): QuestCardData => ({
   id: quest.id,
   title: quest.quest.title,
-  link: AppRoutes.QuestById(quest.id),
+  link: AppRoutes.GetQuestById(quest.id),
   image: {
     jpgSrc: quest.quest.previewImg,
     jpgSrcSet: quest.quest.previewImg,

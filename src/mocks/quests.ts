@@ -8,7 +8,7 @@ import type {
   ApiErrorSimple,
   ApiErrorWithDetails,
   LoginRequest,
-} from './types';
+} from '../shared/types';
 
 export const questsPreview: QuestPreview[] = [
   {
