@@ -7,7 +7,18 @@ export const AUTH_TOKEN_STORAGE_KEY = 'escape-room-token';
 
 export const REQUEST_TIMEOUT = 5000;
 
-export const LOGIN_PASSWORD_PATTERN = '^(?=.*[A-Za-z])(?=.*\\d).+$';
+export const LoginValidation = {
+  Password: {
+    Pattern: /^[a-z0-9]{3,15}$/i,
+    ErrorMessage: 'Только буквы и цифры, от 3 до 15 символов',
+    RequiredMessage: 'Пароль обязателен',
+  },
+  Email: {
+    Pattern: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
+    ErrorMessage: 'Некорректный формат email',
+    RequiredMessage: 'Поле обязательно для заполнения',
+  },
+} as const;
 
 export const AppRoutes = {
   Main: '/',

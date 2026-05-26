@@ -97,31 +97,3 @@ export interface LoginRequest {
   email: string;
   password: string;
 }
-
-// ошибки
-
-export interface ApiErrorDetail {
-  property: string;
-  value: string | number;
-  messages: string[];
-}
-
-export interface ApiErrorSimple {
-  errorType: ErrorType;
-  message: string;
-}
-
-export interface ApiErrorWithDetails extends ApiErrorSimple {
-  details: ApiErrorDetail[];
-}
-
-export type ApiError = ApiErrorSimple | ApiErrorWithDetails;
-
-//ответы
-export type GetQuestsResponse = QuestPreview[];
-export type GetQuestResponse = QuestFull;
-export type GetBookingInfoResponse = QuestBooking[];
-export type CreateBookingResponse = QuestReservation;
-export type GetReservationsResponse = QuestReservation[];
-export type AuthResponse = UserAuth;
-export type NoContentResponse = void;

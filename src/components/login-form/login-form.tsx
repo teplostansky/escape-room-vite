@@ -1,46 +1,17 @@
-import { type ChangeEvent, type FormEvent, useState } from 'react';
-import { LOGIN_PASSWORD_PATTERN } from '../../shared/constants';
+import { LoginValidation } from '../../shared/constants';
 import type { LoginRequest } from '../../shared/types';
-
-type FormData = {
-  email: string;
-  password: string;
-};
+import { useForm } from 'react-hook-form';
 
 type LoginFormProps = { onSubmit: (formData: LoginRequest) => void };
 
 const LoginForm = ({ onSubmit }: LoginFormProps) => {
-  const [formData, setFormData] = useState<FormData>({
-    email: '',
-    password: '',
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting, isValid },
+  } = useForm<LoginRequest>({
+    mode: 'onChange',
   });
-
-  const isFormIncomplete = !formData.email || !formData.password;
-  const isSubmitDisabled = isFormIncomplete;
-
-  const resetForm = () => {
-    setFormData({
-      email: '',
-      password: '',
-    });
-  };
-
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const form = event.currentTarget;
-    if (!form.checkValidity()) {
-      form.reportValidity();
-      return;
-    }
-    onSubmit(formData);
-    resetForm();
-  };
-
-  const handleFieldChange =
-    (field: keyof FormData) => (event: ChangeEvent<HTMLInputElement>) => {
-      const value = event.target.value;
-      setFormData((prev) => ({ ...prev, [field]: value }));
-    };
 
   return (
     <div className="login__form">
@@ -48,7 +19,7 @@ const LoginForm = ({ onSubmit }: LoginFormProps) => {
         className="login-form"
         action="#"
         method="post"
-        onSubmit={handleSubmit}
+        onSubmit={(e) => void handleSubmit(onSubmit)(e)}
       >
         <div className="login-form__inner-wrapper">
           <h1 className="title title--size-s login-form__title">Вход</h1>
@@ -60,12 +31,16 @@ const LoginForm = ({ onSubmit }: LoginFormProps) => {
               <input
                 type="email"
                 id="email"
-                name="email"
                 placeholder="Адрес электронной почты"
-                required
-                value={formData.email}
-                onChange={handleFieldChange('email')}
+                {...register('email', {
+                  required: LoginValidation.Email.RequiredMessage,
+                  pattern: {
+                    value: LoginValidation.Email.Pattern,
+                    message: LoginValidation.Email.ErrorMessage,
+                  },
+                })}
               />
+              {errors.email && <span>{errors.email.message}</span>}
             </div>
             <div className="custom-input login-form__input">
               <label className="custom-input__label" htmlFor="password">
@@ -74,19 +49,22 @@ const LoginForm = ({ onSubmit }: LoginFormProps) => {
               <input
                 type="password"
                 id="password"
-                name="password"
                 placeholder="Пароль"
-                required
-                pattern={LOGIN_PASSWORD_PATTERN}
-                value={formData.password}
-                onChange={handleFieldChange('password')}
+                {...register('password', {
+                  required: LoginValidation.Password.RequiredMessage,
+                  pattern: {
+                    value: LoginValidation.Password.Pattern,
+                    message: LoginValidation.Password.ErrorMessage,
+                  },
+                })}
               />
+              {errors.password && <span>{errors.password.message}</span>}
             </div>
           </div>
           <button
             className="btn btn--accent btn--general login-form__submit"
             type="submit"
-            disabled={isSubmitDisabled}
+            disabled={isSubmitting || !isValid}
           >
             Войти
           </button>
