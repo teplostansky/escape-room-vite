@@ -1,5 +1,5 @@
 import { Layout } from '../../components/layout/layout';
-import { QuestCard } from '../../components/quest-card/quest-card';
+import { QuestCard } from '../../components/quest-card-view/quest-card-view';
 import { questsPreview } from '../../mocks/quests';
 
 const MainPage = () => (

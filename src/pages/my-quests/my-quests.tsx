@@ -1,6 +1,6 @@
 import { Layout } from '../../components/layout/layout';
 import { reservationsMock } from '../../mocks/quests';
-import { QuestCard } from '../../components/quest-card/quest-card';
+import { QuestCard } from '../../components/quest-card-view/quest-card-view';
 
 const MyQuestsPage = () => (
   <Layout isAuthorized>
