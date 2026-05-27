@@ -1,5 +1,5 @@
-import { createSlice } from '@reduxjs/toolkit';
-import { AuthStatus } from '../../shared/constants';
+import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { AppRoutes, AuthStatus } from '../../shared/constants';
 import { type HttpError, UNKNOWN_HTTP_ERROR } from '../../shared/http-error';
 import type { AuthorizationStatus, UserInfo } from '../../shared/types';
 import type { RootState } from '../store';
@@ -11,6 +11,7 @@ type AuthState = {
   userInfo: UserInfo | null;
   isLoading: boolean;
   error: HttpError | null;
+  previousLocation: string;
 };
 
 const initialState: AuthState = {
@@ -19,6 +20,7 @@ const initialState: AuthState = {
   userInfo: null,
   isLoading: false,
   error: null,
+  previousLocation: AppRoutes.Main,
 };
 
 const authSlice = createSlice({
@@ -30,6 +32,9 @@ const authSlice = createSlice({
       state.isAuthenticated = false;
       state.userInfo = null;
       state.error = null;
+    },
+    setPreviousLocation(state, action: PayloadAction<string>) {
+      state.previousLocation = action.payload;
     },
   },
   extraReducers: (builder) => {
@@ -85,7 +90,7 @@ const authSlice = createSlice({
   },
 });
 
-export const { clearAuthData } = authSlice.actions;
+export const { clearAuthData, setPreviousLocation } = authSlice.actions;
 export const authReducer = authSlice.reducer;
 export const selectAuthState = (state: RootState) => state.authReducer;
 
@@ -99,3 +104,5 @@ export const selectAuthIsLoading = (state: RootState) =>
   selectAuthState(state).isLoading;
 export const selectAuthError = (state: RootState) =>
   selectAuthState(state).error;
+export const selectPreviousLocation = (state: RootState) =>
+  selectAuthState(state).previousLocation;

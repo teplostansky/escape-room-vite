@@ -1,17 +1,11 @@
-import { ReactNode } from 'react';
 import { Footer } from '../footer/footer';
 import { Header } from '../header/header';
+import { Outlet } from 'react-router-dom';
 
-type LayoutProps = {
-  children: ReactNode;
-};
-
-const Layout = ({
-  children,
-}: LayoutProps) => (
+const Layout = () => (
   <div className="wrapper">
-    <Header/>
-    {children}
+    <Header />
+    <Outlet />
     <Footer />
   </div>
 );
