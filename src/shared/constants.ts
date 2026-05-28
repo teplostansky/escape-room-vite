@@ -1,4 +1,4 @@
-import type { BookingDate } from './types';
+import type { BookingDate, QuestLevel } from './types';
 
 export const BASE_URL =
   'https://grading.design.htmlacademy.pro/v1/escape-room/';
@@ -51,4 +51,10 @@ export const AuthStatus = {
 export const DateLabels: Record<Capitalize<BookingDate>, string> = {
   Today: 'сегодня',
   Tomorrow: 'завтра',
+} as const;
+
+export const LevelLabels: Record<Capitalize<QuestLevel>, string> = {
+  Easy: 'лёгкий',
+  Medium: 'средний',
+  Hard: 'сложный',
 } as const;

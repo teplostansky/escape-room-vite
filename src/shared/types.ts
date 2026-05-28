@@ -14,7 +14,7 @@ export type QuestCardData = {
     width: number;
     height: number;
   };
-  tags: { people: string; level: string };
+  tags: { people: string; level: QuestLevel };
   info?: { date: BookingDate; time: string; address: string };
 };
 

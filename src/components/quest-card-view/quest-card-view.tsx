@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
-import type { BookingDate, QuestCardData } from '../../shared/types';
-import { DateLabels } from '../../shared/constants';
+import type { BookingDate, QuestCardData, QuestLevel } from '../../shared/types';
+import { DateLabels, LevelLabels } from '../../shared/constants';
 import { toCapitalize } from '../../shared/utils';
 
 type QuestCardViewProps = {
@@ -9,8 +9,9 @@ type QuestCardViewProps = {
 };
 
 const QuestCardView = ({ data, onCancel }: QuestCardViewProps) => {
-  const getDateLabel = (value: BookingDate) =>
-    DateLabels[toCapitalize(value)];
+  const getDateLabel = (value: BookingDate) => DateLabels[toCapitalize(value)];
+
+  const getLevelLabel = (value: QuestLevel) => LevelLabels[toCapitalize(value)];
 
   return (
     <article className="quest-card">
@@ -48,7 +49,7 @@ const QuestCardView = ({ data, onCancel }: QuestCardViewProps) => {
             <svg width="14" height="14" aria-hidden="true">
               <use xlinkHref="#icon-level" />
             </svg>
-            {data.tags.level}
+            {getLevelLabel(data.tags.level)}
           </li>
         </ul>
 
