@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { LoginForm } from '../../components/login-form/login-form';
 import { AppRoutes } from '../../shared/constants';
@@ -7,11 +8,10 @@ import { loginAction } from '../../store/async-actions';
 import {
   selectAuthError,
   selectAuthIsLoading,
-  setPreviousLocation,
 } from '../../store/reducers/auth-slice';
-import { useEffect } from 'react';
+import { setPreviousRoute } from '../../store/reducers/common-slice';
 
-type PreviousLocationState = { from?: string };
+type PreviousRouteState = { from?: string };
 
 const LoginPage = () => {
   const dispatch = useAppDispatch();
@@ -20,11 +20,11 @@ const LoginPage = () => {
   const isLoading = useAppSelector(selectAuthIsLoading);
   const authError = useAppSelector(selectAuthError);
 
-  const redirectState = location.state as PreviousLocationState | null;
+  const redirectState = location.state as PreviousRouteState | null;
   const from = redirectState?.from || AppRoutes.Main;
 
   useEffect(() => {
-    dispatch(setPreviousLocation(from));
+    dispatch(setPreviousRoute(from));
   }, [dispatch, from]);
 
   const handleSubmit = (formData: LoginRequest) => {

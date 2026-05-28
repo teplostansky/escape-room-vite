@@ -12,11 +12,11 @@ import { useAppDispatch, useAppSelector } from './shared/hooks/redux';
 import { checkAuthAction } from './store/async-actions';
 import { Layout } from './components/layout/layout';
 import { AuthGuard } from './components/auth-guard/auth-guard';
-import { selectPreviousLocation } from './store/reducers/auth-slice';
+import { selectPreviousRoute } from './store/reducers/common-slice';
 
 const App = () => {
   const dispatch = useAppDispatch();
-  const redirectAfterLogin = useAppSelector(selectPreviousLocation);
+  const redirectAfterLogin = useAppSelector(selectPreviousRoute);
 
   useEffect(() => {
     dispatch(checkAuthAction());
