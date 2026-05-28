@@ -1,11 +1,23 @@
 import { removeAuthToken, saveAuthToken } from '../shared/auth-token';
 import { ApiPaths } from '../shared/constants';
 import type { HttpError } from '../shared/http-error';
-import type { LoginRequest, UserInfo } from '../shared/types';
+import type { LoginRequest, QuestPreview, UserInfo } from '../shared/types';
 import { createAppAsyncThunk } from './create-app-async-thunk';
 import { createSafeThunkPayload } from './create-safe-thunk-payload';
 
 type HttpErrorRejectConfig = { rejectValue: HttpError };
+
+export const fetchQuestsListAction = createAppAsyncThunk<
+  QuestPreview[],
+  void,
+  HttpErrorRejectConfig
+>(
+  'offers/fetchOffers',
+  createSafeThunkPayload(async (_, api) => {
+    const { data } = await api.get<QuestPreview[]>(ApiPaths.Quest);
+    return data;
+  }),
+);
 
 export const checkAuthAction = createAppAsyncThunk<
   UserInfo,

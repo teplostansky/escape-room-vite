@@ -9,7 +9,7 @@ import { NotFoundPage } from './pages/not-found/not-found';
 import { QuestPage } from './pages/quest/quest';
 import { AppRoutes } from './shared/constants';
 import { useAppDispatch, useAppSelector } from './shared/hooks/redux';
-import { checkAuthAction } from './store/async-actions';
+import { checkAuthAction, fetchQuestsListAction } from './store/async-actions';
 import { Layout } from './components/layout/layout';
 import { AuthGuard } from './components/auth-guard/auth-guard';
 import { selectPreviousRoute } from './store/reducers/common-slice';
@@ -20,6 +20,7 @@ const App = () => {
 
   useEffect(() => {
     dispatch(checkAuthAction());
+    dispatch(fetchQuestsListAction());
   }, [dispatch]);
 
   return (
