@@ -1,7 +1,16 @@
+import { useMemo, useState } from 'react';
 import { QuestCardView } from '../../components/quest-card-view/quest-card-view';
 import { adaptQuestPreviewToCard } from '../../shared/data-adapters';
 import { useAppSelector } from '../../shared/hooks/redux';
-import { selectQuestsList } from '../../store/reducers/quests-list-slice';
+import {
+  selectQuestsListData,
+  selectQuestsListStatus,
+} from '../../store/reducers/quests-list-slice';
+import type { QuestLevel, QuestType } from '../../shared/types';
+import { AsyncStatus } from '../../shared/constants';
+
+type FilterQuestLevel = QuestLevel | 'all';
+type FilterQuestType = QuestType | 'all';
 
 const QuestTypeFilterTabs = () => {
   console.log();
@@ -100,7 +109,23 @@ const QuestTypeFilterTabs = () => {
 };
 
 const MainPage = () => {
-  const questsList = useAppSelector(selectQuestsList);
+  const questsList = useAppSelector(selectQuestsListData);
+  const asyncStatus = useAppSelector(selectQuestsListStatus);
+
+  const [filterType, setFilterType] = useState<FilterQuestType>('horror');
+  const [filterLevel, setFilterLevel] = useState<FilterQuestLevel>('hard');
+
+  const filteredQuests = useMemo(() => {
+    if (asyncStatus !== AsyncStatus.Succeeded) {
+      return [];
+    }
+
+    return questsList.filter((quest) => {
+      const typeMatch = filterType === 'all' || quest.type === filterType;
+      const levelMatch = filterLevel === 'all' || quest.level === filterLevel;
+      return typeMatch && levelMatch;
+    });
+  }, [asyncStatus, filterLevel, filterType, questsList]);
 
   return (
     <main className="page-content">
@@ -238,7 +263,7 @@ const MainPage = () => {
         </div>
         <h2 className="title visually-hidden">Выберите квест</h2>
         <div className="cards-grid">
-          {questsList.map((quest) => (
+          {filteredQuests.map((quest) => (
             <QuestCardView
               key={quest.id}
               data={adaptQuestPreviewToCard(quest)}

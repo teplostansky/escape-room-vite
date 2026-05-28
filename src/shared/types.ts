@@ -1,6 +1,7 @@
-import { AuthStatus } from './constants';
+import { AsyncStatus, AuthStatus } from './constants';
 
 export type AuthorizationStatus = (typeof AuthStatus)[keyof typeof AuthStatus];
+export type Status = (typeof AsyncStatus)[keyof typeof AsyncStatus];
 
 export type QuestCardData = {
   id: string;
@@ -88,7 +89,7 @@ export interface QuestReservation extends CreateBookingRequest {
   quest: QuestPreview;
 }
 
-export interface UserInfo {
+export interface UserData {
   email: string;
   token: string;
 }

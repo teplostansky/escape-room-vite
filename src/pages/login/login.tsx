@@ -1,13 +1,10 @@
 import { useEffect } from 'react';
 import { LoginForm } from '../../components/login-form/login-form';
-import { AppRoutes } from '../../shared/constants';
+import { AppRoutes, AsyncStatus } from '../../shared/constants';
 import { useAppDispatch, useAppSelector } from '../../shared/hooks/redux';
 import type { LoginRequest } from '../../shared/types';
 import { loginAction } from '../../store/async-actions';
-import {
-  selectAuthError,
-  selectAuthIsLoading,
-} from '../../store/reducers/auth-slice';
+import { selectAuthError, selectAuthAsyncStatus } from '../../store/reducers/auth-slice';
 import { setPreviousRoute } from '../../store/reducers/common-slice';
 import { useRoutePayload } from '../../shared/hooks/use-route-payload';
 
@@ -15,7 +12,7 @@ type PreviousRouteState = { from: string };
 
 const LoginPage = () => {
   const dispatch = useAppDispatch();
-  const isLoading = useAppSelector(selectAuthIsLoading);
+  const asyncStatus = useAppSelector(selectAuthAsyncStatus);
   const authError = useAppSelector(selectAuthError);
 
   const from = useRoutePayload<PreviousRouteState>('from', AppRoutes.Main);
@@ -48,7 +45,7 @@ const LoginPage = () => {
       <div className="container container--size-l">
         <LoginForm
           onSubmit={handleSubmit}
-          isLoading={isLoading}
+          isLoading={asyncStatus === AsyncStatus.Loading}
           authError={authError}
         />
       </div>

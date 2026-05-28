@@ -1,23 +1,23 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { AuthStatus } from '../../shared/constants';
 import { type HttpError, UNKNOWN_HTTP_ERROR } from '../../shared/http-error';
-import type { AuthorizationStatus, UserInfo } from '../../shared/types';
+import type { AuthorizationStatus, Status, UserData } from '../../shared/types';
 import type { RootState } from '../store';
 import { checkAuthAction, loginAction, logoutAction } from '../async-actions';
 
 type AuthState = {
   authorizationStatus: AuthorizationStatus;
   isAuthenticated: boolean;
-  userInfo: UserInfo | null;
-  isLoading: boolean;
+  userData: UserData | null;
+  status: Status;
   error: HttpError | null;
 };
 
 const initialState: AuthState = {
   authorizationStatus: AuthStatus.Unknown,
   isAuthenticated: false,
-  userInfo: null,
-  isLoading: false,
+  userData: null,
+  status: 'idle',
   error: null,
 };
 
@@ -28,58 +28,58 @@ const authSlice = createSlice({
     clearAuthData(state) {
       state.authorizationStatus = AuthStatus.NoAuth;
       state.isAuthenticated = false;
-      state.userInfo = null;
+      state.userData = null;
       state.error = null;
     },
   },
   extraReducers: (builder) => {
     builder
       .addCase(checkAuthAction.pending, (state) => {
-        state.isLoading = true;
+        state.status = 'loading';
         state.error = null;
       })
       .addCase(checkAuthAction.fulfilled, (state, action) => {
-        state.isLoading = false;
+        state.status = 'succeeded';
         state.authorizationStatus = AuthStatus.Auth;
         state.isAuthenticated = true;
-        state.userInfo = action.payload;
+        state.userData = action.payload;
       })
       .addCase(checkAuthAction.rejected, (state, action) => {
-        state.isLoading = false;
+        state.status = 'failed';
         state.authorizationStatus = AuthStatus.NoAuth;
         state.isAuthenticated = false;
         state.error = action.payload ?? UNKNOWN_HTTP_ERROR;
       });
     builder
       .addCase(loginAction.pending, (state) => {
-        state.isLoading = true;
+        state.status = 'loading';
         state.error = null;
       })
       .addCase(loginAction.fulfilled, (state, action) => {
-        state.isLoading = false;
+        state.status = 'succeeded';
         state.authorizationStatus = AuthStatus.Auth;
         state.isAuthenticated = true;
-        state.userInfo = action.payload;
+        state.userData = action.payload;
       })
       .addCase(loginAction.rejected, (state, action) => {
-        state.isLoading = false;
+        state.status = 'failed';
         state.authorizationStatus = AuthStatus.NoAuth;
         state.isAuthenticated = false;
         state.error = action.payload ?? UNKNOWN_HTTP_ERROR;
       });
     builder
       .addCase(logoutAction.pending, (state) => {
-        state.isLoading = true;
+        state.status = 'loading';
         state.error = null;
       })
       .addCase(logoutAction.fulfilled, (state) => {
-        state.isLoading = false;
+        state.status = 'succeeded';
         state.authorizationStatus = AuthStatus.NoAuth;
         state.isAuthenticated = false;
-        state.userInfo = null;
+        state.userData = null;
       })
       .addCase(logoutAction.rejected, (state, action) => {
-        state.isLoading = false;
+        state.status = 'failed';
         state.error = action.payload ?? UNKNOWN_HTTP_ERROR;
       });
   },
@@ -93,9 +93,9 @@ export const selectAuthorizationStatus = (state: RootState) =>
   selectAuthState(state).authorizationStatus;
 export const selectIsAuthenticated = (state: RootState) =>
   selectAuthState(state).isAuthenticated;
-export const selectUserInfo = (state: RootState) =>
-  selectAuthState(state).userInfo;
-export const selectAuthIsLoading = (state: RootState) =>
-  selectAuthState(state).isLoading;
+export const selectUserData = (state: RootState) =>
+  selectAuthState(state).userData;
+export const selectAuthAsyncStatus = (state: RootState) =>
+  selectAuthState(state).status;
 export const selectAuthError = (state: RootState) =>
   selectAuthState(state).error;

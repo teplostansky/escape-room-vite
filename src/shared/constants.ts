@@ -48,6 +48,13 @@ export const AuthStatus = {
   NoAuth: 'NO_AUTH',
 } as const;
 
+export const AsyncStatus = {
+  Idle: 'idle',
+  Loading: 'loading',
+  Succeeded: 'succeeded',
+  Failed: 'failed',
+} as const;
+
 export const DateLabels: Record<Capitalize<BookingDate>, string> = {
   Today: 'сегодня',
   Tomorrow: 'завтра',
