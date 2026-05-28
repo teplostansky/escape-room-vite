@@ -5,11 +5,17 @@ import { useForm } from 'react-hook-form';
 import { Spinner } from '../spinner/spinner';
 import cn from 'classnames';
 import styles from './login-form.module.css';
+import { StatusCodes } from 'http-status-codes';
 
 type LoginFormProps = {
   isLoading: boolean;
   authError: HttpError | null;
   onSubmit: (formData: LoginRequest) => void;
+};
+
+const formatAuthErrorMessage = (error: HttpError): string => {
+  const statusPrefix = error.status ? `Error ${error.status}: ` : '';
+  return `${statusPrefix}${error.message}`;
 };
 
 const LoginForm = ({ isLoading, authError, onSubmit }: LoginFormProps) => {
@@ -21,16 +27,17 @@ const LoginForm = ({ isLoading, authError, onSubmit }: LoginFormProps) => {
     mode: 'onChange',
   });
 
+  const isSubmitDisabled = isSubmitting || isLoading || !isValid;
+
   return (
     <div className="login__form">
       <form
         className="login-form"
-        action="#"
-        method="post"
         onSubmit={(e) => void handleSubmit(onSubmit)(e)}
       >
         <div className="login-form__inner-wrapper">
           <h1 className="title title--size-s login-form__title">Вход</h1>
+
           <div className="login-form__inputs">
             <div className="custom-input login-form__input">
               <label className="custom-input__label" htmlFor="email">
@@ -40,6 +47,7 @@ const LoginForm = ({ isLoading, authError, onSubmit }: LoginFormProps) => {
                 type="email"
                 id="email"
                 placeholder="Адрес электронной почты"
+                aria-invalid={Boolean(errors.email)}
                 {...register('email', {
                   required: LoginValidation.Email.RequiredMessage,
                   pattern: {
@@ -48,8 +56,13 @@ const LoginForm = ({ isLoading, authError, onSubmit }: LoginFormProps) => {
                   },
                 })}
               />
-              {errors.email && <span className={styles.errorMessage}>{errors.email.message}</span>}
+              {errors.email && (
+                <span className={styles.errorMessage}>
+                  {errors.email.message}
+                </span>
+              )}
             </div>
+
             <div className="custom-input login-form__input">
               <label className="custom-input__label" htmlFor="password">
                 Пароль
@@ -58,6 +71,7 @@ const LoginForm = ({ isLoading, authError, onSubmit }: LoginFormProps) => {
                 type="password"
                 id="password"
                 placeholder="Пароль"
+                aria-invalid={Boolean(errors.password)}
                 {...register('password', {
                   required: LoginValidation.Password.RequiredMessage,
                   pattern: {
@@ -66,19 +80,25 @@ const LoginForm = ({ isLoading, authError, onSubmit }: LoginFormProps) => {
                   },
                 })}
               />
-              {errors.password && <span className={styles.errorMessage}>{errors.password.message}</span>}
+              {errors.password && (
+                <span className={styles.errorMessage}>
+                  {errors.password.message}
+                </span>
+              )}
             </div>
           </div>
+
           <button
             className="btn btn--accent btn--general login-form__submit"
             type="submit"
-            disabled={isSubmitting || !isValid || isLoading}
+            disabled={isSubmitDisabled}
           >
-            {isSubmitting || isLoading ? <Spinner compact /> : 'Войти'}
+            {isSubmitDisabled ? <Spinner compact /> : 'Войти'}
           </button>
-          {authError && authError.status !== 401 && (
+
+          {authError && authError.status !== StatusCodes.UNAUTHORIZED && (
             <span className={cn(styles.errorMessage, styles.authError)}>
-              {`${authError.status ? `Error ${authError.status}: ` : ''}${authError.message}`}
+              {formatAuthErrorMessage(authError)}
             </span>
           )}
         </div>
