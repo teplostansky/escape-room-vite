@@ -1,16 +1,20 @@
+import cn from 'classnames';
+import { StatusCodes } from 'http-status-codes';
+import { useForm } from 'react-hook-form';
 import { LoginValidation } from '../../shared/constants';
 import { type HttpError } from '../../shared/http-error';
 import type { LoginRequest } from '../../shared/types';
-import { useForm } from 'react-hook-form';
 import { Spinner } from '../spinner/spinner';
-import cn from 'classnames';
 import styles from './login-form.module.css';
-import { StatusCodes } from 'http-status-codes';
 
 type LoginFormProps = {
   isLoading: boolean;
   authError: HttpError | null;
   onSubmit: (formData: LoginRequest) => void;
+};
+
+type FormData = LoginRequest & {
+  agreement: boolean;
 };
 
 const formatAuthErrorMessage = (error: HttpError): string => {
@@ -23,17 +27,23 @@ const LoginForm = ({ isLoading, authError, onSubmit }: LoginFormProps) => {
     register,
     handleSubmit,
     formState: { errors, isSubmitting, isValid },
-  } = useForm<LoginRequest>({
-    mode: 'onChange',
+  } = useForm<FormData>({
+    mode: 'all',
   });
 
   const isSubmitDisabled = isSubmitting || isLoading || !isValid;
+  const isProcessing = isSubmitting || isLoading;
+
+  const handleFormSubmit = (data: FormData) => {
+    const { email, password } = data;
+    onSubmit({ email, password });
+  };
 
   return (
     <div className="login__form">
       <form
         className="login-form"
-        onSubmit={(e) => void handleSubmit(onSubmit)(e)}
+        onSubmit={(e) => void handleSubmit(handleFormSubmit)(e)}
       >
         <div className="login-form__inner-wrapper">
           <h1 className="title title--size-s login-form__title">Вход</h1>
@@ -93,7 +103,7 @@ const LoginForm = ({ isLoading, authError, onSubmit }: LoginFormProps) => {
             type="submit"
             disabled={isSubmitDisabled}
           >
-            {isSubmitDisabled ? <Spinner compact /> : 'Войти'}
+            {isProcessing ? <Spinner compact /> : 'Войти'}
           </button>
 
           {authError && authError.status !== StatusCodes.UNAUTHORIZED && (
@@ -104,7 +114,13 @@ const LoginForm = ({ isLoading, authError, onSubmit }: LoginFormProps) => {
         </div>
 
         <label className="custom-checkbox login-form__checkbox">
-          <input type="checkbox" name="user-agreement" required />
+          <input
+            type="checkbox"
+            aria-invalid={Boolean(errors.agreement)}
+            {...register('agreement', {
+              required: true,
+            })}
+          />
           <span className="custom-checkbox__icon">
             <svg width="20" height="17" aria-hidden="true">
               <use xlinkHref="#icon-tick" />
