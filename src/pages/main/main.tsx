@@ -2,6 +2,15 @@ import { QuestCardView } from '../../components/quest-card-view/quest-card-view'
 import { questsPreview } from '../../mocks/quests';
 import { adaptQuestPreviewToCard } from '../../shared/data-adapters';
 
+//const QuestTypeFilterTabs = () => {
+//  console.log();
+
+//  return (
+
+//  )
+
+//}
+
 const MainPage = () => (
   <main className="page-content">
     <div className="container">

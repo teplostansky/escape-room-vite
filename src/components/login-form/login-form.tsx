@@ -1,10 +1,18 @@
 import { LoginValidation } from '../../shared/constants';
+import { type HttpError } from '../../shared/http-error';
 import type { LoginRequest } from '../../shared/types';
 import { useForm } from 'react-hook-form';
+import { Spinner } from '../spinner/spinner';
+import cn from 'classnames';
+import styles from './login-form.module.css';
 
-type LoginFormProps = { onSubmit: (formData: LoginRequest) => void };
+type LoginFormProps = {
+  isLoading: boolean;
+  authError: HttpError | null;
+  onSubmit: (formData: LoginRequest) => void;
+};
 
-const LoginForm = ({ onSubmit }: LoginFormProps) => {
+const LoginForm = ({ isLoading, authError, onSubmit }: LoginFormProps) => {
   const {
     register,
     handleSubmit,
@@ -40,7 +48,7 @@ const LoginForm = ({ onSubmit }: LoginFormProps) => {
                   },
                 })}
               />
-              {errors.email && <span>{errors.email.message}</span>}
+              {errors.email && <span className={styles.errorMessage}>{errors.email.message}</span>}
             </div>
             <div className="custom-input login-form__input">
               <label className="custom-input__label" htmlFor="password">
@@ -58,17 +66,23 @@ const LoginForm = ({ onSubmit }: LoginFormProps) => {
                   },
                 })}
               />
-              {errors.password && <span>{errors.password.message}</span>}
+              {errors.password && <span className={styles.errorMessage}>{errors.password.message}</span>}
             </div>
           </div>
           <button
             className="btn btn--accent btn--general login-form__submit"
             type="submit"
-            disabled={isSubmitting || !isValid}
+            disabled={isSubmitting || !isValid || isLoading}
           >
-            Войти
+            {isSubmitting || isLoading ? <Spinner compact /> : 'Войти'}
           </button>
+          {authError && authError.status !== 401 && (
+            <span className={cn(styles.errorMessage, styles.authError)}>
+              {`${authError.status ? `Error ${authError.status}: ` : ''}${authError.message}`}
+            </span>
+          )}
         </div>
+
         <label className="custom-checkbox login-form__checkbox">
           <input type="checkbox" name="user-agreement" required />
           <span className="custom-checkbox__icon">

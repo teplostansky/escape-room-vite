@@ -1,10 +1,14 @@
 import { useLocation } from 'react-router-dom';
 import { LoginForm } from '../../components/login-form/login-form';
 import { AppRoutes } from '../../shared/constants';
-import { useAppDispatch } from '../../shared/hooks/redux';
+import { useAppDispatch, useAppSelector } from '../../shared/hooks/redux';
 import type { LoginRequest } from '../../shared/types';
 import { loginAction } from '../../store/async-actions';
-import { setPreviousLocation } from '../../store/reducers/auth-slice';
+import {
+  selectAuthError,
+  selectAuthIsLoading,
+  setPreviousLocation,
+} from '../../store/reducers/auth-slice';
 import { useEffect } from 'react';
 
 type PreviousLocationState = { from?: string };
@@ -12,6 +16,9 @@ type PreviousLocationState = { from?: string };
 const LoginPage = () => {
   const dispatch = useAppDispatch();
   const location = useLocation();
+
+  const isLoading = useAppSelector(selectAuthIsLoading);
+  const authError = useAppSelector(selectAuthError);
 
   const redirectState = location.state as PreviousLocationState | null;
   const from = redirectState?.from || AppRoutes.Main;
@@ -42,7 +49,11 @@ const LoginPage = () => {
         </picture>
       </div>
       <div className="container container--size-l">
-        <LoginForm onSubmit={handleSubmit} />
+        <LoginForm
+          onSubmit={handleSubmit}
+          isLoading={isLoading}
+          authError={authError}
+        />
       </div>
     </main>
   );
