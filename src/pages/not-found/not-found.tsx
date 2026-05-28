@@ -1,13 +1,17 @@
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { AppRoutes } from '../../shared/constants';
+import { useRoutePayload } from '../../shared/hooks/use-route-payload';
 
-type MessageState = { message?: string };
+type MessageState = { message: string };
+
+const NOT_FOUND_DEFAULT_MESSAGE =
+  'Страница не найдена. Возможно, вы перешли по неверной ссылке.';
 
 const NotFoundPage = () => {
-  const location = useLocation();
-
-  const messageState = location.state as MessageState | null;
-  const message = messageState?.message;
+  const message = useRoutePayload<MessageState>(
+    'message',
+    NOT_FOUND_DEFAULT_MESSAGE,
+  );
 
   return (
     <main className="page-content">
@@ -16,10 +20,7 @@ const NotFoundPage = () => {
           <h1 className="title title--size-m page-content__title">
             404 Not Found
           </h1>
-          <p className="subtitle page-content__subtitle">
-            {message ??
-              'Страница не найдена. Возможно, вы перешли по неверной ссылке.'}
-          </p>
+          <p className="subtitle page-content__subtitle">{message}</p>
         </div>
         <Link className="btn btn--accent" to={AppRoutes.Main}>
           На главную

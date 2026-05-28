@@ -1,5 +1,4 @@
 import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
 import { LoginForm } from '../../components/login-form/login-form';
 import { AppRoutes } from '../../shared/constants';
 import { useAppDispatch, useAppSelector } from '../../shared/hooks/redux';
@@ -10,18 +9,16 @@ import {
   selectAuthIsLoading,
 } from '../../store/reducers/auth-slice';
 import { setPreviousRoute } from '../../store/reducers/common-slice';
+import { useRoutePayload } from '../../shared/hooks/use-route-payload';
 
-type PreviousRouteState = { from?: string };
+type PreviousRouteState = { from: string };
 
 const LoginPage = () => {
   const dispatch = useAppDispatch();
-  const location = useLocation();
-
   const isLoading = useAppSelector(selectAuthIsLoading);
   const authError = useAppSelector(selectAuthError);
 
-  const redirectState = location.state as PreviousRouteState | null;
-  const from = redirectState?.from || AppRoutes.Main;
+  const from = useRoutePayload<PreviousRouteState>('from', AppRoutes.Main);
 
   useEffect(() => {
     dispatch(setPreviousRoute(from));
