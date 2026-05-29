@@ -1,4 +1,4 @@
-import type { BookingDate, QuestLevel } from './types';
+import type { BookingDate } from './types';
 
 export const BASE_URL =
   'https://grading.design.htmlacademy.pro/v1/escape-room/';
@@ -60,8 +60,26 @@ export const DateLabels: Record<Capitalize<BookingDate>, string> = {
   Tomorrow: 'завтра',
 } as const;
 
-export const LevelLabels: Record<Capitalize<QuestLevel>, string> = {
-  Easy: 'лёгкий',
-  Medium: 'средний',
-  Hard: 'сложный',
+export const QuestLevels = {
+  Easy: { Value: 'easy', Label: 'лёгкий' },
+  Medium: { Value: 'medium', Label: 'средний' },
+  Hard: { Value: 'hard', Label: 'сложный' },
+} as const;
+
+export const FilterQuestLevels = {
+  ...QuestLevels,
+  All: { Value: 'all', Label: 'любой' },
+} as const;
+
+export const QuestTypes = {
+  Adventures: { Value: 'adventures', Label: 'приключения' },
+  Horror: { Value: 'horror', Label: 'ужасы' },
+  Mystic: { Value: 'mystic', Label: 'мистика' },
+  Detective: { Value: 'detective', Label: 'детектив' },
+  SciFi: { Value: 'sci-fi', Label: 'Sci-fi' },
+} as const;
+
+export const FilterQuestTypes = {
+  ...QuestTypes,
+  All: { Value: 'all', Label: 'все квесты' },
 } as const;

@@ -1,32 +1,22 @@
-import { AsyncStatus, AuthStatus } from './constants';
+import type {
+  AsyncStatus,
+  AuthStatus,
+  FilterQuestLevels,
+  FilterQuestTypes,
+  QuestLevels,
+  QuestTypes,
+} from './constants';
 
-export type AuthorizationStatus = (typeof AuthStatus)[keyof typeof AuthStatus];
-export type Status = (typeof AsyncStatus)[keyof typeof AsyncStatus];
+type ValueOf<T> = T[keyof T];
 
-export type QuestCardData = {
-  id: string;
-  title: string;
-  link: string;
-  image: {
-    jpgSrc: string;
-    jpgSrcSet: string;
-    webpSrcSet: string;
-    alt: string;
-    width: number;
-    height: number;
-  };
-  tags: { people: string; level: QuestLevel };
-  info?: { date: BookingDate; time: string; address: string };
-};
+export type AuthorizationStatus = ValueOf<typeof AuthStatus>;
+export type Status = ValueOf<typeof AsyncStatus>;
 
-export type QuestLevel = 'easy' | 'medium' | 'hard';
+export type QuestLevel = ValueOf<typeof QuestLevels>['Value'];
+export type QuestType = ValueOf<typeof QuestTypes>['Value'];
 
-export type QuestType =
-  | 'adventures'
-  | 'horror'
-  | 'mystic'
-  | 'detective'
-  | 'sci-fi';
+export type FilterQuestLevel = ValueOf<typeof FilterQuestLevels>['Value'];
+export type FilterQuestType = ValueOf<typeof FilterQuestTypes>['Value'];
 
 export type BookingDate = 'today' | 'tomorrow';
 
@@ -98,3 +88,29 @@ export interface LoginRequest {
   email: string;
   password: string;
 }
+
+export type QuestFilterTabItem<T> = {
+  label: T;
+  text: string;
+  icon?: {
+    width: number;
+    height: number;
+    sprite: string;
+  };
+};
+
+export type QuestCardData = {
+  id: string;
+  title: string;
+  link: string;
+  image: {
+    jpgSrc: string;
+    jpgSrcSet: string;
+    webpSrcSet: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
+  tags: { people: string; level: QuestLevel };
+  info?: { date: BookingDate; time: string; address: string };
+};

@@ -18,6 +18,7 @@ export const setupInterceptors = (
   api.interceptors.request.use((config) => {
     const token = readAuthToken();
     if (token) {
+      config.headers = config.headers ?? {};
       config.headers['X-Token'] = token;
     }
     return config;
