@@ -44,5 +44,5 @@ export const selectQuestsListData = (state: RootState) =>
   selectQuestsListState(state).data;
 export const selectQuestsListStatus = (state: RootState) =>
   selectQuestsListState(state).status;
-export const selectOffersListError = (state: RootState) =>
+export const selectQuestsListError = (state: RootState) =>
   selectQuestsListState(state).error;
