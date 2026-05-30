@@ -28,7 +28,7 @@ const MainPage = () => {
   const [filterLevel, setFilterLevel] = useState<FilterQuestLevel>(
     FilterQuestLevels.All.Value,
   );
-  
+
   useEffect(() => {
     dispatch(fetchQuestsListAction());
   }, [dispatch]);

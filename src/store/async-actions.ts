@@ -1,7 +1,7 @@
 import { removeAuthToken, saveAuthToken } from '../shared/auth-token';
 import { ApiPaths } from '../shared/constants';
 import type { HttpError } from '../shared/http-error';
-import type { LoginRequest, QuestPreview, UserData } from '../shared/types';
+import type { LoginRequest, QuestFull, QuestPreview, UserData } from '../shared/types';
 import { createAppAsyncThunk } from './create-app-async-thunk';
 import { createSafeThunkPayload } from './create-safe-thunk-payload';
 
@@ -12,9 +12,21 @@ export const fetchQuestsListAction = createAppAsyncThunk<
   void,
   HttpErrorRejectConfig
 >(
-  'offers/fetchOffers',
+  'quests/fetchQuestsList',
   createSafeThunkPayload(async (_, api) => {
     const { data } = await api.get<QuestPreview[]>(ApiPaths.Quest);
+    return data;
+  }),
+);
+
+export const fetchQuestAction = createAppAsyncThunk<
+  QuestFull,
+  string,
+  HttpErrorRejectConfig
+>(
+  'quest/fetchQuest',
+  createSafeThunkPayload(async (id, api) => {
+    const { data } = await api.get<QuestFull>(ApiPaths.BuildQuestById(id));
     return data;
   }),
 );

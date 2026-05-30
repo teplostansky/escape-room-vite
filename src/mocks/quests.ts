@@ -1,53 +1,9 @@
 import type {
-  QuestFull,
   Location,
   QuestBooking,
   QuestReservation,
 } from '../shared/types';
 
-export const questsFull: QuestFull[] = [
-  {
-    id: 'aba664c3-bdf3-4fb3-b8f3-42e007864bbf',
-    title: 'Склеп',
-    previewImg: '/img/content/crypt/crypt-size-s.jpg',
-    previewImgWebp: '/img/content/crypt/crypt-size-s.webp',
-    level: 'easy',
-    type: 'adventures',
-    peopleMinMax: [2, 5],
-    description:
-      'Средневековое кладбище таит в себе много страшных тайн. Местные жители говорят, что в склепе похоронен граф вампир, который по ночам выходит на охоту, чтобы испить человеческой крови. Через час солнце опустится за горизонт, успеете ли вы убить вампира и выбраться из склепа?',
-    coverImg: '/img/content/crypt/crypt-size-l.jpg',
-    coverImgWebp: '/img/content/crypt/crypt-size-l.webp',
-  },
-  {
-    id: 'c1d2e3f4-5678-90ab-cdef-1234567890ab',
-    title: 'Маньяк',
-    previewImg: '/img/content/maniac/maniac-size-s.jpg',
-    previewImgWebp: '/img/content/maniac/maniac-size-s.webp',
-    level: 'medium',
-    type: 'horror',
-    peopleMinMax: [3, 6],
-    description:
-      'Тёмный переулок, забытый склад, странная тишина. Вы просыпаетесь в незнакомом месте, а где-то рядом слышны шаги. У вас есть час, чтобы найти выход и не стать следующей жертвой.',
-    coverImg: '/img/content/maniac/maniac-size-l.jpg',
-    coverImgWebp: '/img/content/maniac/maniac-size-l.webp',
-  },
-  {
-    id: 'f9e8d7c6-b5a4-3210-fedc-ba9876543210',
-    title: 'Ритуал',
-    previewImg: '/img/content/ritual/ritual-size-s.jpg',
-    previewImgWebp: '/img/content/ritual/ritual-size-s.webp',
-    level: 'hard',
-    type: 'mystic',
-    peopleMinMax: [3, 5],
-    description:
-      'Древний ритуал, забытые заклинания, странные символы на стенах. Вам предстоит разгадать тайну старого культа и прервать обряд, пока не стало слишком поздно.',
-    coverImg: '/img/content/ritual/ritual-size-l.jpg',
-    coverImgWebp: '/img/content/ritual/ritual-size-l.webp',
-  },
-];
-
-// ==================== LOCATIONS ====================
 
 export const locations: Location[] = [
   {
