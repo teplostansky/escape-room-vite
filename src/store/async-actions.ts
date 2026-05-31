@@ -64,6 +64,18 @@ export const fetchReservationListAction = createAppAsyncThunk<
   }),
 );
 
+export const cancelReservationAction = createAppAsyncThunk<
+  string,
+  string,
+  HttpErrorRejectConfig
+>(
+  'reservation/cancelReservation',
+  createSafeThunkPayload(async (id, api) => {
+    await api.delete(ApiPaths.BuildReservationById(id));
+    return id;
+  }),
+);
+
 export const fetchQuestAction = createAppAsyncThunk<
   QuestFull,
   string,

@@ -1,17 +1,40 @@
 import { QuestCardView } from '../../components/quest-card-view/quest-card-view';
 import { adaptQuestReservationToCard } from '../../shared/data-adapters';
 import { useEffect } from 'react';
-import { fetchReservationListAction } from '../../store/async-actions';
+import { StatusCodes } from 'http-status-codes';
+import {
+  cancelReservationAction,
+  fetchReservationListAction,
+} from '../../store/async-actions';
 import { useAppDispatch, useAppSelector } from '../../shared/hooks/redux';
-import { selectReservationListData } from '../../store/reducers/reservation-list-slice';
+import {
+  selectReservationListData,
+  selectReservationListError,
+  selectReservationListIsNotFound,
+} from '../../store/reducers/reservation-list-slice';
+import { formatFetchErrorMessage } from '../../shared/utils';
 
 const MyQuestsPage = () => {
   const dispatch = useAppDispatch();
   const reservationList = useAppSelector(selectReservationListData);
+  const fetchError = useAppSelector(selectReservationListError);
+  const isNotFound = useAppSelector(selectReservationListIsNotFound);
 
   useEffect(() => {
     dispatch(fetchReservationListAction());
   }, [dispatch]);
+
+  const handleCancel = async (reservationId: string) => {
+    const result = await dispatch(cancelReservationAction(reservationId));
+
+    if (
+      cancelReservationAction.fulfilled.match(result) ||
+      (cancelReservationAction.rejected.match(result) &&
+        result.payload?.status === StatusCodes.NOT_FOUND)
+    ) {
+      dispatch(fetchReservationListAction());
+    }
+  };
 
   return (
     <main className="page-content decorated-page">
@@ -36,12 +59,15 @@ const MyQuestsPage = () => {
             Мои бронирования
           </h1>
         </div>
+        {fetchError && !isNotFound && (
+          <p>{formatFetchErrorMessage(fetchError)}</p>
+        )}
         <div className="cards-grid">
           {reservationList.map((quest) => (
             <QuestCardView
               key={quest.id}
               data={adaptQuestReservationToCard(quest)}
-              onCancel={() => console.log()}
+              onCancel={() => void handleCancel(quest.id)}
             />
           ))}
         </div>
