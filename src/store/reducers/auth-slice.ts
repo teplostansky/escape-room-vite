@@ -1,5 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { AuthStatus } from '../../shared/constants';
+import { AsyncStatus, AuthStatus } from '../../shared/constants';
 import { type HttpError, UNKNOWN_HTTP_ERROR } from '../../shared/http-error';
 import type { AuthorizationStatus, Status, UserData } from '../../shared/types';
 import type { RootState } from '../store';
@@ -17,7 +17,7 @@ const initialState: AuthState = {
   authorizationStatus: AuthStatus.Unknown,
   isAuthenticated: false,
   userData: null,
-  status: 'idle',
+  status: AsyncStatus.Idle,
   error: null,
 };
 
@@ -35,51 +35,51 @@ const authSlice = createSlice({
   extraReducers: (builder) => {
     builder
       .addCase(checkAuthAction.pending, (state) => {
-        state.status = 'loading';
+        state.status = AsyncStatus.Loading;
         state.error = null;
       })
       .addCase(checkAuthAction.fulfilled, (state, action) => {
-        state.status = 'succeeded';
+        state.status = AsyncStatus.Succeeded;
         state.authorizationStatus = AuthStatus.Auth;
         state.isAuthenticated = true;
         state.userData = action.payload;
       })
       .addCase(checkAuthAction.rejected, (state, action) => {
-        state.status = 'failed';
+        state.status = AsyncStatus.Failed;
         state.authorizationStatus = AuthStatus.NoAuth;
         state.isAuthenticated = false;
         state.error = action.payload ?? UNKNOWN_HTTP_ERROR;
       });
     builder
       .addCase(loginAction.pending, (state) => {
-        state.status = 'loading';
+        state.status = AsyncStatus.Loading;
         state.error = null;
       })
       .addCase(loginAction.fulfilled, (state, action) => {
-        state.status = 'succeeded';
+        state.status = AsyncStatus.Succeeded;
         state.authorizationStatus = AuthStatus.Auth;
         state.isAuthenticated = true;
         state.userData = action.payload;
       })
       .addCase(loginAction.rejected, (state, action) => {
-        state.status = 'failed';
+        state.status = AsyncStatus.Failed;
         state.authorizationStatus = AuthStatus.NoAuth;
         state.isAuthenticated = false;
         state.error = action.payload ?? UNKNOWN_HTTP_ERROR;
       });
     builder
       .addCase(logoutAction.pending, (state) => {
-        state.status = 'loading';
+        state.status = AsyncStatus.Loading;
         state.error = null;
       })
       .addCase(logoutAction.fulfilled, (state) => {
-        state.status = 'succeeded';
+        state.status = AsyncStatus.Succeeded;
         state.authorizationStatus = AuthStatus.NoAuth;
         state.isAuthenticated = false;
         state.userData = null;
       })
       .addCase(logoutAction.rejected, (state, action) => {
-        state.status = 'failed';
+        state.status = AsyncStatus.Failed;
         state.error = action.payload ?? UNKNOWN_HTTP_ERROR;
       });
   },

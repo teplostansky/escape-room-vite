@@ -3,6 +3,7 @@ import { QuestPreview, Status } from '../../shared/types';
 import { fetchQuestsListAction } from '../async-actions';
 import { UNKNOWN_HTTP_ERROR, type HttpError } from '../../shared/http-error';
 import { RootState } from '../store';
+import { AsyncStatus } from '../../shared/constants';
 
 type QuestsListState = {
   data: QuestPreview[];
@@ -12,7 +13,7 @@ type QuestsListState = {
 
 const initialState: QuestsListState = {
   data: [],
-  status: 'idle',
+  status: AsyncStatus.Idle,
   error: null,
 };
 
@@ -23,14 +24,14 @@ const questsListSlice = createSlice({
   extraReducers: (builder) => {
     builder
       .addCase(fetchQuestsListAction.pending, (state) => {
-        state.status = 'loading';
+        state.status = AsyncStatus.Loading;
       })
       .addCase(fetchQuestsListAction.fulfilled, (state, action) => {
-        state.status = 'succeeded';
+        state.status = AsyncStatus.Succeeded;
         state.data = action.payload;
       })
       .addCase(fetchQuestsListAction.rejected, (state, action) => {
-        state.status = 'failed';
+        state.status = AsyncStatus.Failed;
         state.error = action.payload ?? UNKNOWN_HTTP_ERROR;
       });
   },

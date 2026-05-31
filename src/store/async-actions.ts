@@ -3,6 +3,7 @@ import { ApiPaths } from '../shared/constants';
 import type { HttpError } from '../shared/http-error';
 import type {
   LoginRequest,
+  QuestBooking,
   QuestFull,
   QuestPreview,
   QuestReservation,
@@ -21,6 +22,20 @@ export const fetchQuestsListAction = createAppAsyncThunk<
   'quests/fetchQuestsList',
   createSafeThunkPayload(async (_, api) => {
     const { data } = await api.get<QuestPreview[]>(ApiPaths.Quest);
+    return data;
+  }),
+);
+
+export const fetchBookingAction = createAppAsyncThunk<
+  QuestBooking[],
+  string,
+  HttpErrorRejectConfig
+>(
+  'booking/fetchBooking',
+  createSafeThunkPayload(async (id, api) => {
+    const { data } = await api.get<QuestBooking[]>(
+      ApiPaths.BuildBookingById(id),
+    );
     return data;
   }),
 );

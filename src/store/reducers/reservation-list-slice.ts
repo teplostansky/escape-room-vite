@@ -3,6 +3,7 @@ import { QuestReservation, Status } from '../../shared/types';
 import { fetchReservationListAction } from '../async-actions';
 import { UNKNOWN_HTTP_ERROR, type HttpError } from '../../shared/http-error';
 import { RootState } from '../store';
+import { AsyncStatus } from '../../shared/constants';
 
 type ReservationListState = {
   data: QuestReservation[];
@@ -12,7 +13,7 @@ type ReservationListState = {
 
 const initialState: ReservationListState = {
   data: [],
-  status: 'idle',
+  status: AsyncStatus.Idle,
   error: null,
 };
 
@@ -23,14 +24,14 @@ const reservationListSlice = createSlice({
   extraReducers: (builder) => {
     builder
       .addCase(fetchReservationListAction.pending, (state) => {
-        state.status = 'loading';
+        state.status = AsyncStatus.Loading;
       })
       .addCase(fetchReservationListAction.fulfilled, (state, action) => {
-        state.status = 'succeeded';
+        state.status = AsyncStatus.Succeeded;
         state.data = action.payload;
       })
       .addCase(fetchReservationListAction.rejected, (state, action) => {
-        state.status = 'failed';
+        state.status = AsyncStatus.Failed;
         state.error = action.payload ?? UNKNOWN_HTTP_ERROR;
       });
   },
