@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import type { QuestFilterTabItem } from '../shared/types';
+import type { QuestFilterTabItem } from '../../shared/types';
 
 type QuestFilterTabsProps<T> = {
   title: string;

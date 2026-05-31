@@ -1,4 +1,4 @@
-import type { BookingDate, Coords } from './types';
+import type { Coords } from './types';
 
 export const BASE_URL =
   'https://grading.design.htmlacademy.pro/v1/escape-room/';
@@ -18,6 +18,9 @@ export const LoginValidation = {
     ErrorMessage: 'Некорректный формат email',
     RequiredMessage: 'Поле обязательно для заполнения',
   },
+  Agreement: {
+    RequiredMessage: 'Обязательный чекбокс',
+  },
 } as const;
 
 export const BookingValidation = {
@@ -29,7 +32,7 @@ export const BookingValidation = {
     ErrorMessage: 'Некорректный формат',
     RequiredMessage: 'Поле обязательно для заполнения',
   },
-  Tel: {
+  Phone: {
     Pattern: /^[0-9]{10,}$/,
     ErrorMessage: 'Укажите корректный номер телефона',
     RequiredMessage: 'Поле обязательно для заполнения',
@@ -99,9 +102,32 @@ export const AsyncStatus = {
   Failed: 'failed',
 } as const;
 
-export const DateLabels: Record<Capitalize<BookingDate>, string> = {
-  Today: 'сегодня',
-  Tomorrow: 'завтра',
+export const BookingDates = {
+  Today: { Value: 'today', Label: 'сегодня' },
+  Tomorrow: { Value: 'tomorrow', Label: 'завтра' },
+} as const;
+
+export const FilterGroups = {
+  Type: 'type',
+  Level: 'level',
+} as const;
+
+export const QuestCardImageSize = {
+  Width: 344,
+  Height: 232,
+} as const;
+
+export const MapPinIcon = {
+  DefaultUrl: '/img/svg/pin-default.svg',
+  ActiveUrl: '/img/svg/pin-active.svg',
+  Size: [40, 49] as [number, number],
+  Anchor: [20, 49] as [number, number],
+} as const;
+
+export const ContactsMapPinIcon = {
+  Url: '/img/svg/pin-default.svg',
+  Size: [23, 42] as [number, number],
+  Anchor: [11, 42] as [number, number],
 } as const;
 
 export const QuestLevels = {

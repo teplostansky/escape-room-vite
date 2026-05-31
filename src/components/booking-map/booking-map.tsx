@@ -2,25 +2,22 @@ import { useEffect, useRef } from 'react';
 import { Icon, Marker, layerGroup } from 'leaflet';
 import type { LatLngExpression, Map as LeafletMap } from 'leaflet';
 import { useMap } from '../../shared/hooks/use-map';
+import { MapPinIcon } from '../../shared/constants';
 import type { Coords, QuestBooking } from '../../shared/types';
 
 const MAP_ZOOM = 10;
-const ICON_SIZE: [number, number] = [40, 49];
-const ICON_ANCHOR: [number, number] = [20, 49];
 const SPREAD_RADIUS_PX = 10;
-const DEFAULT_MARKER_ICON_URL = '/img/svg/pin-default.svg';
-const ACTIVE_MARKER_ICON_URL = '/img/svg/pin-active.svg';
 
 const defaultIcon = new Icon({
-  iconUrl: DEFAULT_MARKER_ICON_URL,
-  iconSize: ICON_SIZE,
-  iconAnchor: ICON_ANCHOR,
+  iconUrl: MapPinIcon.DefaultUrl,
+  iconSize: MapPinIcon.Size,
+  iconAnchor: MapPinIcon.Anchor,
 });
 
 const activeIcon = new Icon({
-  iconUrl: ACTIVE_MARKER_ICON_URL,
-  iconSize: ICON_SIZE,
-  iconAnchor: ICON_ANCHOR,
+  iconUrl: MapPinIcon.ActiveUrl,
+  iconSize: MapPinIcon.Size,
+  iconAnchor: MapPinIcon.Anchor,
 });
 
 const getSpreadPositions = (
@@ -82,9 +79,15 @@ const BookingMap = ({
       return;
     }
 
+    let isMounted = true;
+
     const markersLayer = layerGroup().addTo(map);
 
     const renderMarkers = () => {
+      if (!isMounted) {
+        return;
+      }
+
       markersLayer.clearLayers();
       const positions = getSpreadPositions(map, places);
 
@@ -108,6 +111,7 @@ const BookingMap = ({
     map.on('zoomend', renderMarkers);
 
     return () => {
+      isMounted = false;
       map.off('zoomend', renderMarkers);
       markersLayer.remove();
     };

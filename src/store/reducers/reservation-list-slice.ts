@@ -63,7 +63,8 @@ const reservationListSlice = createSlice({
 });
 
 export const reservationListReducer = reservationListSlice.reducer;
-export const selectReservationListState = (state: RootState) =>
+
+const selectReservationListState = (state: RootState) =>
   state.reservationListReducer;
 
 export const selectReservationListData = (state: RootState) =>

@@ -1,12 +1,12 @@
 import { useEffect, useRef } from 'react';
 import { Icon, Marker } from 'leaflet';
 import { useMap } from '../../shared/hooks/use-map';
-import { ContactsInfo } from '../../shared/constants';
+import { ContactsInfo, ContactsMapPinIcon } from '../../shared/constants';
 
 const pinIcon = new Icon({
-  iconUrl: '/img/svg/pin-default.svg',
-  iconSize: [23, 42],
-  iconAnchor: [11, 42],
+  iconUrl: ContactsMapPinIcon.Url,
+  iconSize: ContactsMapPinIcon.Size,
+  iconAnchor: ContactsMapPinIcon.Anchor,
 });
 
 const ContactsPage = () => {

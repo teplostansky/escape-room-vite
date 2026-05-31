@@ -38,12 +38,10 @@ const questsListSlice = createSlice({
 });
 
 export const questsListReducer = questsListSlice.reducer;
-export const selectQuestsListState = (state: RootState) =>
-  state.questsListReducer;
+
+const selectQuestsListState = (state: RootState) => state.questsListReducer;
 
 export const selectQuestsListData = (state: RootState) =>
   selectQuestsListState(state).data;
 export const selectQuestsListStatus = (state: RootState) =>
   selectQuestsListState(state).status;
-export const selectQuestsListError = (state: RootState) =>
-  selectQuestsListState(state).error;

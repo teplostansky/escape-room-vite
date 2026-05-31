@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { QuestCardView } from '../../components/quest-card-view/quest-card-view';
-import { QuestFilterTabs } from '../../components/quest-filter-tabs';
+import { QuestFilterTabs } from '../../components/quest-filter-tabs/quest-filter-tabs';
 import { Spinner } from '../../components/spinner/spinner';
 import {
   AsyncStatus,
+  FilterGroups,
   FilterQuestLevels,
   FilterQuestTypes,
 } from '../../shared/constants';
@@ -57,7 +58,7 @@ const MainPage = () => {
     setFilterLevel(FilterQuestLevels.All.Value);
   };
 
-  const renderContent = () => {
+  const getMainContent = () => {
     if (
       asyncStatus === AsyncStatus.Idle ||
       asyncStatus === AsyncStatus.Loading
@@ -123,14 +124,14 @@ const MainPage = () => {
           <form className="filter">
             <QuestFilterTabs<FilterQuestType>
               title="Тематика"
-              group="type"
+              group={FilterGroups.Type}
               items={filterTypeTabItems}
               activeTab={filterType}
               onChange={setFilterType}
             />
             <QuestFilterTabs<FilterQuestLevel>
               title="Сложность"
-              group="level"
+              group={FilterGroups.Level}
               items={filterLevelTabItems}
               activeTab={filterLevel}
               onChange={setFilterLevel}
@@ -138,7 +139,7 @@ const MainPage = () => {
           </form>
         </div>
         <h2 className="title visually-hidden">Выберите квест</h2>
-        {renderContent()}
+        {getMainContent()}
       </div>
     </main>
   );

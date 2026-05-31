@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import {
   AppRoutes,
@@ -6,7 +7,6 @@ import {
   QuestTypes,
 } from '../../shared/constants';
 import { useAppDispatch, useAppSelector } from '../../shared/hooks/redux';
-import { useEffect } from 'react';
 import { fetchQuestAction } from '../../store/async-actions';
 import {
   selectQuestData,
@@ -17,6 +17,14 @@ import {
 import { Spinner } from '../../components/spinner/spinner';
 import { toCapitalize } from '../../shared/utils';
 import type { QuestLevel, QuestType } from '../../shared/types';
+
+const getLevelLabel = (level: QuestLevel) => {
+  const key = toCapitalize(level);
+  return QuestLevels[key].Label;
+};
+
+const getTypeLabel = (type: QuestType) =>
+  Object.values(QuestTypes).find((item) => item.Value === type)?.Label;
 
 const QuestPage = () => {
   const params = useParams();
@@ -49,13 +57,6 @@ const QuestPage = () => {
     );
   }
 
-  const formattedLevel = (level: QuestLevel) => {
-    const key = toCapitalize(level);
-    return QuestLevels[key].Label;
-  };
-
-  const formattedType = (type: QuestType) => Object.values(QuestTypes).find((item) => item.Value === type)?.Label;
-
   return (
     <main className="decorated-page quest-page">
       {asyncStatus === AsyncStatus.Loading && <Spinner />}
@@ -77,7 +78,7 @@ const QuestPage = () => {
               </h1>
               <p className="subtitle quest-page__subtitle">
                 <span className="visually-hidden">Жанр:</span>
-                {formattedType(quest.type)}
+                {getTypeLabel(quest.type)}
               </p>
               <ul className="tags tags--size-l quest-page__tags">
                 <li className="tags__item">
@@ -90,7 +91,7 @@ const QuestPage = () => {
                   <svg width="14" height="14" aria-hidden="true">
                     <use xlinkHref="#icon-level" />
                   </svg>
-                  {formattedLevel(quest.level)}
+                  {getLevelLabel(quest.level)}
                 </li>
               </ul>
               <p className="quest-page__description">{quest.description}</p>

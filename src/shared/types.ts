@@ -6,6 +6,7 @@ import type {
   QuestLevels,
   QuestTypes,
 } from './constants';
+import { BookingDates } from './constants';
 
 type ValueOf<T> = T[keyof T];
 
@@ -18,9 +19,7 @@ export type QuestType = ValueOf<typeof QuestTypes>['Value'];
 export type FilterQuestLevel = ValueOf<typeof FilterQuestLevels>['Value'];
 export type FilterQuestType = ValueOf<typeof FilterQuestTypes>['Value'];
 
-export type BookingDate = 'today' | 'tomorrow';
-
-export type ErrorType = 'COMMON_ERROR' | 'VALIDATION_ERROR';
+export type BookingDate = ValueOf<typeof BookingDates>['Value'];
 
 export type PeopleMinMax = [number, number];
 

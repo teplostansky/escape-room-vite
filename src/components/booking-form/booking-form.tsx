@@ -9,7 +9,7 @@ import type {
 } from '../../shared/types';
 import { TimeSlotsGroup } from './time-slots-group';
 import { Spinner } from '../spinner/spinner';
-import { BookingValidation } from '../../shared/constants';
+import { BookingDates, BookingValidation } from '../../shared/constants';
 import styles from './booking-form.module.css';
 import { formatFetchErrorMessage } from '../../shared/utils';
 
@@ -25,8 +25,8 @@ export type BookingFormData = Omit<BookingRequest, 'placeId'>;
 type FormData = {
   date: string;
   name: string;
-  tel: string;
-  person: number;
+  phone: string;
+  peopleCount: number;
   children: boolean;
   agreement: boolean;
 };
@@ -48,15 +48,15 @@ const BookingForm = ({
   const [minPeople, maxPeople] = peopleMinMax ?? [];
 
   const handleFormSubmit = (data: FormData) => {
-    const { date: dateTime, name, tel, person, children } = data;
+    const { date: dateTime, name, phone, peopleCount, children } = data;
     const [date, time] = dateTime.split('-');
     onSubmit({
       date: date as BookingDate,
       time,
       contactPerson: name,
-      phone: tel,
+      phone,
       withChildren: children,
-      peopleCount: person,
+      peopleCount,
     });
   };
 
@@ -73,13 +73,13 @@ const BookingForm = ({
         <legend className="visually-hidden">Выбор даты и времени</legend>
         <TimeSlotsGroup
           title="Сегодня"
-          date="today"
+          date={BookingDates.Today.Value}
           slots={slots.today}
           register={dateRegistration}
         />
         <TimeSlotsGroup
           title="Завтра"
-          date="tomorrow"
+          date={BookingDates.Tomorrow.Value}
           slots={slots.tomorrow}
           register={dateRegistration}
         />
@@ -112,36 +112,36 @@ const BookingForm = ({
           )}
         </div>
         <div className="custom-input booking-form__input">
-          <label className="custom-input__label" htmlFor="tel">
+          <label className="custom-input__label" htmlFor="phone">
             Контактный телефон
           </label>
           <input
             type="tel"
-            id="tel"
+            id="phone"
             placeholder="Телефон"
-            {...register('tel', {
-              required: BookingValidation.Tel.RequiredMessage,
+            {...register('phone', {
+              required: BookingValidation.Phone.RequiredMessage,
               pattern: {
-                value: BookingValidation.Tel.Pattern,
-                message: BookingValidation.Tel.ErrorMessage,
+                value: BookingValidation.Phone.Pattern,
+                message: BookingValidation.Phone.ErrorMessage,
               },
             })}
           />
-          {errors.tel && (
-            <span className={styles.errorMessage}>{errors.tel.message}</span>
+          {errors.phone && (
+            <span className={styles.errorMessage}>{errors.phone.message}</span>
           )}
         </div>
         <div className="custom-input booking-form__input">
-          <label className="custom-input__label" htmlFor="person">
+          <label className="custom-input__label" htmlFor="peopleCount">
             Количество участников
           </label>
           <input
             type="number"
-            id="person"
+            id="peopleCount"
             min={minPeople}
             max={maxPeople}
             placeholder="Количество участников"
-            {...register('person', {
+            {...register('peopleCount', {
               required: BookingValidation.PersonCount.RequiredMessage,
               valueAsNumber: true,
               ...(minPeople !== undefined && {
@@ -158,8 +158,8 @@ const BookingForm = ({
               }),
             })}
           />
-          {errors.person && (
-            <span className={styles.errorMessage}>{errors.person.message}</span>
+          {errors.peopleCount && (
+            <span className={styles.errorMessage}>{errors.peopleCount.message}</span>
           )}
         </div>
         <label className="custom-checkbox booking-form__checkbox booking-form__checkbox--children">

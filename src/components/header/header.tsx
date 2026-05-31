@@ -9,7 +9,8 @@ const Header = () => {
   const dispatch = useAppDispatch();
   const isAuth = useAppSelector(selectIsAuthenticated);
 
-  const handleLogout = () => {
+  const handleLogout = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault();
     void dispatch(logoutAction());
   };
 

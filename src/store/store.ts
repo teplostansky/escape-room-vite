@@ -3,7 +3,7 @@ import { createApi, setupInterceptors } from '../shared/api';
 import { createOnUnauthorized } from './on-unauthorized';
 import { rootReducer } from './root-reducer';
 
-export const api = createApi();
+const api = createApi();
 
 export const setupStore = () => {
   const store = configureStore({
@@ -19,6 +19,6 @@ export const setupStore = () => {
   return store;
 };
 
-export type AppStore = ReturnType<typeof setupStore>;
+type AppStore = ReturnType<typeof setupStore>;
 export type RootState = ReturnType<AppStore['getState']>;
 export type AppDispatch = AppStore['dispatch'];

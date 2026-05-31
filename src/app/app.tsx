@@ -1,18 +1,18 @@
 import { useEffect } from 'react';
 import { Route, Routes } from 'react-router-dom';
-import { BookingPage } from './pages/booking/booking';
-import { ContactsPage } from './pages/contacts/contacts';
-import { LoginPage } from './pages/login/login';
-import { MainPage } from './pages/main/main';
-import { MyQuestsPage } from './pages/my-quests/my-quests';
-import { NotFoundPage } from './pages/not-found/not-found';
-import { QuestPage } from './pages/quest/quest';
-import { AppRoutes } from './shared/constants';
-import { useAppDispatch, useAppSelector } from './shared/hooks/redux';
-import { checkAuthAction } from './store/async-actions';
-import { Layout } from './components/layout/layout';
-import { AuthGuard } from './components/auth-guard/auth-guard';
-import { selectPreviousRoute } from './store/reducers/common-slice';
+import { BookingPage } from '../pages/booking/booking';
+import { ContactsPage } from '../pages/contacts/contacts';
+import { LoginPage } from '../pages/login/login';
+import { MainPage } from '../pages/main/main';
+import { MyQuestsPage } from '../pages/my-quests/my-quests';
+import { NotFoundPage } from '../pages/not-found/not-found';
+import { QuestPage } from '../pages/quest/quest';
+import { AppRoutes } from '../shared/constants';
+import { useAppDispatch, useAppSelector } from '../shared/hooks/redux';
+import { checkAuthAction } from '../store/async-actions';
+import { Layout } from '../components/layout/layout';
+import { AuthGuard } from '../components/auth-guard/auth-guard';
+import { selectPreviousRoute } from '../store/reducers/common-slice';
 
 const App = () => {
   const dispatch = useAppDispatch();

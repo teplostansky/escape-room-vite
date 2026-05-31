@@ -7,7 +7,6 @@ import { checkAuthAction, loginAction, logoutAction } from '../async-actions';
 
 type AuthState = {
   authorizationStatus: AuthorizationStatus;
-  isAuthenticated: boolean;
   userData: UserData | null;
   status: Status;
   error: HttpError | null;
@@ -15,7 +14,6 @@ type AuthState = {
 
 const initialState: AuthState = {
   authorizationStatus: AuthStatus.Unknown,
-  isAuthenticated: false,
   userData: null,
   status: AsyncStatus.Idle,
   error: null,
@@ -27,7 +25,6 @@ const authSlice = createSlice({
   reducers: {
     clearAuthData(state) {
       state.authorizationStatus = AuthStatus.NoAuth;
-      state.isAuthenticated = false;
       state.userData = null;
       state.error = null;
     },
@@ -41,13 +38,11 @@ const authSlice = createSlice({
       .addCase(checkAuthAction.fulfilled, (state, action) => {
         state.status = AsyncStatus.Succeeded;
         state.authorizationStatus = AuthStatus.Auth;
-        state.isAuthenticated = true;
         state.userData = action.payload;
       })
       .addCase(checkAuthAction.rejected, (state, action) => {
         state.status = AsyncStatus.Failed;
         state.authorizationStatus = AuthStatus.NoAuth;
-        state.isAuthenticated = false;
         state.error = action.payload ?? UNKNOWN_HTTP_ERROR;
       });
     builder
@@ -58,13 +53,11 @@ const authSlice = createSlice({
       .addCase(loginAction.fulfilled, (state, action) => {
         state.status = AsyncStatus.Succeeded;
         state.authorizationStatus = AuthStatus.Auth;
-        state.isAuthenticated = true;
         state.userData = action.payload;
       })
       .addCase(loginAction.rejected, (state, action) => {
         state.status = AsyncStatus.Failed;
         state.authorizationStatus = AuthStatus.NoAuth;
-        state.isAuthenticated = false;
         state.error = action.payload ?? UNKNOWN_HTTP_ERROR;
       });
     builder
@@ -75,7 +68,6 @@ const authSlice = createSlice({
       .addCase(logoutAction.fulfilled, (state) => {
         state.status = AsyncStatus.Succeeded;
         state.authorizationStatus = AuthStatus.NoAuth;
-        state.isAuthenticated = false;
         state.userData = null;
       })
       .addCase(logoutAction.rejected, (state, action) => {
@@ -87,14 +79,13 @@ const authSlice = createSlice({
 
 export const { clearAuthData } = authSlice.actions;
 export const authReducer = authSlice.reducer;
-export const selectAuthState = (state: RootState) => state.authReducer;
+
+const selectAuthState = (state: RootState) => state.authReducer;
 
 export const selectAuthorizationStatus = (state: RootState) =>
   selectAuthState(state).authorizationStatus;
 export const selectIsAuthenticated = (state: RootState) =>
-  selectAuthState(state).isAuthenticated;
-export const selectUserData = (state: RootState) =>
-  selectAuthState(state).userData;
+  selectAuthState(state).authorizationStatus === AuthStatus.Auth;
 export const selectAuthAsyncStatus = (state: RootState) =>
   selectAuthState(state).status;
 export const selectAuthError = (state: RootState) =>

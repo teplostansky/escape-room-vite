@@ -22,7 +22,8 @@ const commonSlice = createSlice({
 
 export const { setPreviousRoute } = commonSlice.actions;
 export const commonReducer = commonSlice.reducer;
-export const selectCommonState = (state: RootState) => state.commonReducer;
+
+const selectCommonState = (state: RootState) => state.commonReducer;
 
 export const selectPreviousRoute = (state: RootState) =>
   selectCommonState(state).previousRoute;

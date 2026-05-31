@@ -114,7 +114,7 @@ const LoginForm = ({ isLoading, authError, onSubmit }: LoginFormProps) => {
             type="checkbox"
             aria-invalid={Boolean(errors.agreement)}
             {...register('agreement', {
-              required: true,
+              required: LoginValidation.Agreement.RequiredMessage,
             })}
           />
           <span className="custom-checkbox__icon">

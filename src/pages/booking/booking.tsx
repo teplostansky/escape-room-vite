@@ -11,6 +11,7 @@ import {
   selectBookingError,
   selectBookingQuestIsNotFound,
   selectBookingStatus,
+  selectBookingSubmitError,
 } from '../../store/reducers/booking-slice';
 import { selectQuestData } from '../../store/reducers/quest-slice';
 import { AppRoutes, AsyncStatus } from '../../shared/constants';
@@ -29,6 +30,7 @@ const BookingPage = () => {
   const quest = useAppSelector(selectQuestData);
   const asyncStatus = useAppSelector(selectBookingStatus);
   const fetchError = useAppSelector(selectBookingError);
+  const submitError = useAppSelector(selectBookingSubmitError);
   const isBookingQuestNotFound = useAppSelector(selectBookingQuestIsNotFound);
 
   const [selectedPlaceId, setSelectedPlaceId] = useState('');
@@ -132,7 +134,7 @@ const BookingPage = () => {
               </div>
             </div>
             <BookingForm
-              fetchError={fetchError}
+              fetchError={submitError}
               slots={selectedPlace.slots}
               peopleMinMax={quest?.peopleMinMax}
               onSubmit={(formData) => void handleSubmit(formData)}

@@ -21,7 +21,7 @@ const initialState: QuestState = {
 };
 
 const questSlice = createSlice({
-  name: 'questsList',
+  name: 'quest',
   initialState,
   reducers: {},
   extraReducers: (builder) => {
@@ -42,7 +42,8 @@ const questSlice = createSlice({
 });
 
 export const questReducer = questSlice.reducer;
-export const selectQuestState = (state: RootState) => state.questReducer;
+
+const selectQuestState = (state: RootState) => state.questReducer;
 
 export const selectQuestData = (state: RootState) =>
   selectQuestState(state).data;

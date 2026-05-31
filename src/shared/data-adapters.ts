@@ -1,5 +1,5 @@
 import type { QuestCardData, QuestPreview, QuestReservation } from './types';
-import { AppRoutes } from './constants';
+import { AppRoutes, QuestCardImageSize } from './constants';
 
 export const adaptQuestPreviewToCard = (
   quest: QuestPreview,
@@ -12,8 +12,8 @@ export const adaptQuestPreviewToCard = (
     jpgSrcSet: quest.previewImg,
     webpSrcSet: quest.previewImgWebp,
     alt: quest.title,
-    width: 344,
-    height: 232,
+    width: QuestCardImageSize.Width,
+    height: QuestCardImageSize.Height,
   },
   tags: {
     people: `${quest.peopleMinMax[0]} - ${quest.peopleMinMax[1]} чел`,
@@ -32,8 +32,8 @@ export const adaptQuestReservationToCard = (
     jpgSrcSet: quest.quest.previewImg,
     webpSrcSet: quest.quest.previewImgWebp,
     alt: quest.quest.title,
-    width: 344,
-    height: 232,
+    width: QuestCardImageSize.Width,
+    height: QuestCardImageSize.Height,
   },
   tags: {
     people: `${quest.peopleCount} чел`,
