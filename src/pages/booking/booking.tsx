@@ -1,22 +1,32 @@
 import { useEffect, useState } from 'react';
-import { Navigate, useParams } from 'react-router-dom';
+import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../shared/hooks/redux';
-import { fetchBookingAction } from '../../store/async-actions';
+import {
+  fetchBookingAction,
+  fetchQuestAction,
+  sendBookingAction,
+} from '../../store/async-actions';
 import {
   selectBookingData,
   selectBookingError,
   selectBookingQuestIsNotFound,
   selectBookingStatus,
 } from '../../store/reducers/booking-slice';
+import { selectQuestData } from '../../store/reducers/quest-slice';
 import { AppRoutes, AsyncStatus } from '../../shared/constants';
 import { BookingMap } from '../../components/booking-map/booking-map';
-import { BookingForm } from '../../components/booking-form/booking-form';
+import {
+  BookingForm,
+  BookingFormData,
+} from '../../components/booking-form/booking-form';
 import { Spinner } from '../../components/spinner/spinner';
 
 const BookingPage = () => {
-  const params = useParams();
+  const { id } = useParams();
   const dispatch = useAppDispatch();
+  const navigate = useNavigate();
   const bookingData = useAppSelector(selectBookingData);
+  const quest = useAppSelector(selectQuestData);
   const asyncStatus = useAppSelector(selectBookingStatus);
   const fetchError = useAppSelector(selectBookingError);
   const isBookingQuestNotFound = useAppSelector(selectBookingQuestIsNotFound);
@@ -26,16 +36,31 @@ const BookingPage = () => {
     bookingData.find((place) => place.id === selectedPlaceId) ?? bookingData[0];
 
   useEffect(() => {
-    if (!params.id) {
+    if (!id) {
       return;
     }
 
-    dispatch(fetchBookingAction(params.id));
-  }, [dispatch, params.id]);
+    dispatch(fetchBookingAction(id));
+    dispatch(fetchQuestAction(id));
+  }, [dispatch, id]);
 
-  if (!params.id) {
+  if (!id) {
     return <Navigate to={AppRoutes.NotFound} replace />;
   }
+
+  const handleSubmit = async (formData: BookingFormData) => {
+    if (!selectedPlace) {
+      return;
+    }
+
+    await dispatch(
+      sendBookingAction({
+        id,
+        data: { ...formData, placeId: selectedPlace.id },
+      }),
+    ).unwrap();
+    navigate(AppRoutes.MyQuests);
+  };
 
   if (asyncStatus !== AsyncStatus.Loading && isBookingQuestNotFound) {
     return (
@@ -86,24 +111,31 @@ const BookingPage = () => {
             Бронирование квеста
           </h1>
           <p className="title title--size-m title--uppercase page-content__title">
-            Маньяк
+            {quest?.title}
           </p>
         </div>
         {bookingData.length > 0 && (
-          <div className="page-content__item">
-            <div className="booking-map">
-              <BookingMap
-                places={bookingData}
-                selectedPlaceId={selectedPlace?.id ?? ''}
-                onSelectPlace={setSelectedPlaceId}
-              />
-              <p className="booking-map__address">
-                Вы&nbsp;выбрали: {selectedPlace?.location.address}
-              </p>
+          <>
+            <div className="page-content__item">
+              <div className="booking-map">
+                <BookingMap
+                  places={bookingData}
+                  selectedPlaceId={selectedPlace?.id ?? ''}
+                  onSelectPlace={setSelectedPlaceId}
+                />
+                <p className="booking-map__address">
+                  Вы&nbsp;выбрали: {selectedPlace?.location.address}
+                </p>
+              </div>
             </div>
-          </div>
+            <BookingForm
+              fetchError={fetchError}
+              slots={selectedPlace.slots}
+              peopleMinMax={quest?.peopleMinMax}
+              onSubmit={handleSubmit}
+            />
+          </>
         )}
-        <BookingForm />
       </div>
     </main>
   );

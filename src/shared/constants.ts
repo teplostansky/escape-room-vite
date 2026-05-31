@@ -20,6 +20,30 @@ export const LoginValidation = {
   },
 } as const;
 
+export const BookingValidation = {
+  Date: {
+    RequiredMessage: 'Выберите дату и время',
+  },
+  Name: {
+    Pattern: /^[а-яёa-z'\s-]{1,}$/i,
+    ErrorMessage: 'Некорректный формат',
+    RequiredMessage: 'Поле обязательно для заполнения',
+  },
+  Tel: {
+    Pattern: /^[0-9]{10,}$/,
+    ErrorMessage: 'Укажите корректный номер телефона',
+    RequiredMessage: 'Поле обязательно для заполнения',
+  },
+  PersonCount: {
+    RequiredMessage: 'Поле обязательно для заполнения',
+    GetMinMessage: (min: number) => `Минимум ${min} участников`,
+    GetMaxMessage: (max: number) => `Максимум ${max} участников`,
+  },
+  Agreement: {
+    RequiredMessage: 'Обязательный чекбокс',
+  },
+} as const;
+
 export const AppRoutes = {
   Main: '/',
   Quest: '/quest/:id',

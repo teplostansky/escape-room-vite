@@ -6,6 +6,7 @@ import { type HttpError } from '../../shared/http-error';
 import type { LoginRequest } from '../../shared/types';
 import { Spinner } from '../spinner/spinner';
 import styles from './login-form.module.css';
+import { formatFetchErrorMessage } from '../../shared/utils';
 
 type LoginFormProps = {
   isLoading: boolean;
@@ -15,11 +16,6 @@ type LoginFormProps = {
 
 type FormData = LoginRequest & {
   agreement: boolean;
-};
-
-const formatAuthErrorMessage = (error: HttpError): string => {
-  const statusPrefix = error.status ? `Error ${error.status}: ` : '';
-  return `${statusPrefix}${error.message}`;
 };
 
 const LoginForm = ({ isLoading, authError, onSubmit }: LoginFormProps) => {
@@ -108,7 +104,7 @@ const LoginForm = ({ isLoading, authError, onSubmit }: LoginFormProps) => {
 
           {authError && authError.status !== StatusCodes.UNAUTHORIZED && (
             <span className={cn(styles.errorMessage, styles.authError)}>
-              {formatAuthErrorMessage(authError)}
+              {formatFetchErrorMessage(authError)}
             </span>
           )}
         </div>

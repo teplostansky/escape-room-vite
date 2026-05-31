@@ -63,7 +63,7 @@ export interface QuestFull extends QuestPreview {
   coverImgWebp: string;
 }
 
-export interface CreateBookingRequest {
+export interface BookingRequest {
   date: BookingDate;
   time: string;
   contactPerson: string;
@@ -73,7 +73,7 @@ export interface CreateBookingRequest {
   placeId: string;
 }
 
-export interface QuestReservation extends CreateBookingRequest {
+export interface QuestReservation extends BookingRequest {
   id: string;
   location: Location;
   quest: QuestPreview;

@@ -2,6 +2,7 @@ import { removeAuthToken, saveAuthToken } from '../shared/auth-token';
 import { ApiPaths } from '../shared/constants';
 import type { HttpError } from '../shared/http-error';
 import type {
+  BookingRequest,
   LoginRequest,
   QuestBooking,
   QuestFull,
@@ -40,12 +41,23 @@ export const fetchBookingAction = createAppAsyncThunk<
   }),
 );
 
+export const sendBookingAction = createAppAsyncThunk<
+  void,
+  { id: string; data: BookingRequest },
+  HttpErrorRejectConfig
+>(
+  'booking/bookingRequest',
+  createSafeThunkPayload(async ({ id, data }, api) => {
+    await api.post<void>(ApiPaths.BuildBookingById(id), { ...data });
+  }),
+);
+
 export const fetchReservationListAction = createAppAsyncThunk<
   QuestReservation[],
   void,
   HttpErrorRejectConfig
 >(
-  'quests/fetchReservationList',
+  'reservation/fetchReservationList',
   createSafeThunkPayload(async (_, api) => {
     const { data } = await api.get<QuestReservation[]>(ApiPaths.Reservation);
     return data;
@@ -83,11 +95,8 @@ export const loginAction = createAppAsyncThunk<
   HttpErrorRejectConfig
 >(
   'auth/login',
-  createSafeThunkPayload(async (loginReLoginRequest, api) => {
-    const { data } = await api.post<UserData>(
-      ApiPaths.Login,
-      loginReLoginRequest,
-    );
+  createSafeThunkPayload(async (loginRequest, api) => {
+    const { data } = await api.post<UserData>(ApiPaths.Login, loginRequest);
     saveAuthToken(data.token);
     return data;
   }),
