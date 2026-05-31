@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Navigate, useParams } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../shared/hooks/redux';
 import { fetchBookingAction } from '../../store/async-actions';
@@ -9,6 +9,7 @@ import {
   selectBookingStatus,
 } from '../../store/reducers/booking-slice';
 import { AppRoutes, AsyncStatus } from '../../shared/constants';
+import { BookingMap } from '../../components/booking-map/booking-map';
 
 const BookingPage = () => {
   const params = useParams();
@@ -17,9 +18,10 @@ const BookingPage = () => {
   const asyncStatus = useAppSelector(selectBookingStatus);
   const fetchError = useAppSelector(selectBookingError);
   const isBookingQuestNotFound = useAppSelector(selectBookingQuestIsNotFound);
-  
-  console.log(params.id);
-  
+
+  const [selectedPlaceId, setSelectedPlaceId] = useState('');
+  const selectedPlace =
+    bookingData.find((place) => place.id === selectedPlaceId) ?? bookingData[0];
 
   useEffect(() => {
     if (!params.id) {
@@ -28,7 +30,7 @@ const BookingPage = () => {
 
     dispatch(fetchBookingAction(params.id));
   }, [dispatch, params.id]);
-  
+
   if (!params.id) {
     return <Navigate to={AppRoutes.NotFound} replace />;
   }
@@ -69,17 +71,20 @@ const BookingPage = () => {
             Маньяк
           </p>
         </div>
-        <div className="page-content__item">
-          <div className="booking-map">
-            <div className="map">
-              <div className="map__container" />
+        {bookingData.length > 0 && (
+          <div className="page-content__item">
+            <div className="booking-map">
+              <BookingMap
+                places={bookingData}
+                selectedPlaceId={selectedPlace?.id ?? ''}
+                onSelectPlace={setSelectedPlaceId}
+              />
+              <p className="booking-map__address">
+                Вы&nbsp;выбрали: {selectedPlace?.location.address}
+              </p>
             </div>
-            <p className="booking-map__address">
-              Вы&nbsp;выбрали: наб. реки Карповки&nbsp;5, лит&nbsp;П, м.
-              Петроградская
-            </p>
           </div>
-        </div>
+        )}
         <form
           className="booking-form"
           action="https://echo.htmlacademy.ru/"
