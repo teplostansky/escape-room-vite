@@ -26,7 +26,7 @@ export const adaptQuestReservationToCard = (
 ): QuestCardData => ({
   id: quest.id,
   title: quest.quest.title,
-  link: AppRoutes.BuildQuestById(quest.id),
+  link: AppRoutes.BuildQuestById(quest.quest.id),
   image: {
     jpgSrc: quest.quest.previewImg,
     jpgSrcSet: quest.quest.previewImg,

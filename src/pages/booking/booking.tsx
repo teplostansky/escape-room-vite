@@ -53,13 +53,16 @@ const BookingPage = () => {
       return;
     }
 
-    await dispatch(
+    const result = await dispatch(
       sendBookingAction({
         id,
         data: { ...formData, placeId: selectedPlace.id },
       }),
-    ).unwrap();
-    navigate(AppRoutes.MyQuests);
+    );
+
+    if (sendBookingAction.fulfilled.match(result)) {
+      navigate(AppRoutes.MyQuests);
+    }
   };
 
   if (asyncStatus !== AsyncStatus.Loading && isBookingQuestNotFound) {
@@ -132,7 +135,7 @@ const BookingPage = () => {
               fetchError={fetchError}
               slots={selectedPlace.slots}
               peopleMinMax={quest?.peopleMinMax}
-              onSubmit={handleSubmit}
+              onSubmit={(formData) => void handleSubmit(formData)}
             />
           </>
         )}

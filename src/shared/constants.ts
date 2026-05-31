@@ -1,4 +1,4 @@
-import type { BookingDate } from './types';
+import type { BookingDate, Coords } from './types';
 
 export const BASE_URL =
   'https://grading.design.htmlacademy.pro/v1/escape-room/';
@@ -41,6 +41,26 @@ export const BookingValidation = {
   },
   Agreement: {
     RequiredMessage: 'Обязательный чекбокс',
+  },
+} as const;
+
+export const ContactsInfo = {
+  Address: {
+    City: 'Санкт-Петербург,',
+    Street: 'Набережная реки Карповка, д 5П',
+  },
+  WorkingHours: 'Ежедневно, с 10:00 до 22:00',
+  Phone: {
+    Display: '8 (000) 111-11-11',
+    Href: 'tel:88003335599',
+  },
+  Email: {
+    Display: 'info@escape-room.ru',
+    Href: 'mailto:info@escape-room.ru',
+  },
+  Map: {
+    Coords: [59.968533, 30.31762] as Coords,
+    Zoom: 16,
   },
 } as const;
 

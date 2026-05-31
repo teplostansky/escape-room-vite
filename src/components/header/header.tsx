@@ -1,6 +1,6 @@
 import cn from 'classnames';
 import { Link, NavLink } from 'react-router-dom';
-import { AppRoutes } from '../../shared/constants';
+import { AppRoutes, ContactsInfo } from '../../shared/constants';
 import { useAppDispatch, useAppSelector } from '../../shared/hooks/redux';
 import { logoutAction } from '../../store/async-actions';
 import { selectIsAuthenticated } from '../../store/reducers/auth-slice';
@@ -82,9 +82,9 @@ const Header = () => {
           )}
           <a
             className="link header__side-item header__phone-link"
-            href="tel:88003335599"
+            href={ContactsInfo.Phone.Href}
           >
-            8 (000) 111-11-11
+            {ContactsInfo.Phone.Display}
           </a>
         </div>
       </div>
